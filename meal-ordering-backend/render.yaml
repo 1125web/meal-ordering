@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: meal-ordering-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: CORS_ORIGINS
+        value: "https://meal-ordering-frontend.vercel.app"
+    healthCheckPath: /health
